@@ -1,2 +1,1175 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expert review</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#1c2b40;font:17px/1.65 Arial,sans-serif}header,main,footer{max-width:1050px;margin:auto;padding:22px}h1{line-height:1.25}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:#2457a3}article,.panel{background:white;padding:24px;border:1px solid #dce2eb;border-radius:12px;margin:20px 0}p{white-space:pre-wrap}.option{padding:9px 0;border-bottom:1px solid #e1e6ed}details{margin:16px 0}summary{cursor:pointer;color:#2457a3;font-weight:bold}button,select,input,textarea{font:inherit;padding:9px;border:1px solid #b9c7d7;border-radius:7px;background:white}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}textarea{width:100%;min-height:85px}fieldset{margin:14px 0;border:1px solid #dce2eb;border-radius:8px}fieldset p{font-size:15px;margin:8px 0}.scale{display:flex;gap:12px;flex-wrap:wrap}.scale label{padding:8px 12px;border:1px solid #dce2eb;border-radius:6px;cursor:pointer}.scale input{margin-right:8px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.bottom{position:sticky;bottom:0;background:#f3f5f9ee;padding:12px;border-top:1px solid #ccd7e4}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #dce2eb;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}.small{font-size:14px;color:#52647b}.tag{color:#52647b;font-size:14px}[hidden]{display:none!important}:target{scroll-margin-top:20px}@media(max-width:650px){header,main,footer{padding:14px}article,.panel{padding:16px}.scale{gap:5px}.scale label{padding:6px}}
-.save-notice{background:#fff5d9;border:2px solid #b57600;border-radius:10px;padding:16px;margin:18px 0}.save-notice p{margin:7px 0}.primary{background:#2457a3;color:white;border-color:#2457a3;font-weight:bold}.completion{background:#eaf6ee;border:2px solid #278348;border-radius:10px;padding:18px;margin:18px 0}.save-warning{color:#8b3300;font-weight:bold}.bottom{z-index:10;background:#f3f5f9;box-shadow:0 -2px 8px #0001}select{max-width:100%}@media(max-width:650px){.controls label{max-width:100%}.bottom button{padding:7px}.save-notice{padding:12px}} #inlineStatus{flex-basis:100%;margin:0;font-size:14px;line-height:1.4}#inlineStatus:empty{display:none}.option-heading{font-size:16px;margin:16px 0 4px}.bottom{gap:8px}.primary:disabled{background:#e0e6ef;color:#5f6b7c;border-color:#c5cedb;opacity:1}#positionLabel{font-weight:bold;color:#2457a3}@media(max-width:650px){.bottom{padding:9px 0}.bottom button{font-size:14px}.controls{gap:8px}.save-notice p{line-height:1.5}} </style><header><nav><a href="index.html">Expert review</a><a href="questions.html">Courses &amp; questions</a></nav><h1>Review question quality</h1><p>Choose your assigned reviewer ID, read each question and its reference answer, then rate three aspects. You are reviewing the questions, not taking a quiz. AI Literacy comes first, followed by Difference and challenge in teams.</p><section class="save-notice" aria-label="Save and send your ratings"><strong>Saved on this device only — download and send your ratings.</strong><p>Nothing is uploaded. Send the completed JSON file to the study coordinator and keep a copy.</p><p id="backupStatus" role="status">Choose your reviewer ID to begin.</p></section><div class="controls"><label>Your assigned ID <select id="reviewer"><option value="">Choose your ID</option><option>E1</option><option>E2</option><option>E3</option><option>E4</option></select></label><button class="primary" id="download" disabled>Download completed ratings</button><button class="primary" id="draft" disabled>Download progress backup</button><label class="small">Resume from a backup <input type="file" id="restore" accept="application/json"></label></div><p class="small">Use the reviewer ID supplied by the study coordinator. Scores save automatically; use Save &amp; next to continue. Open Scale anchors if you need guidance.</p><p id="status" role="status">Loading questions…</p></header><main><div class="controls"><label>Question <select id="jump"></select></label><span id="progress"></span></div><article id="card"><p class="tag" id="positionLabel"></p><p class="tag" id="course"></p><h2 id="title"></h2><p><b>Learning target:</b> <span id="focus"></span></p><p id="question"></p><div id="options"></div><p class="small" id="rules"></p><details id="reference"><summary>Review reference answer</summary><p id="key"></p><p id="explanation"></p></details><div id="ratings"></div><label>Comment (optional)<textarea id="comment"></textarea></label></article><section class="completion" id="completion" hidden><h2>Your ratings are complete — please download and send them</h2><p>They have not been sent to the researcher. Confirm that the downloaded JSON file is saved on your computer, then send that file to the study coordinator. Keep a copy.</p><button class="primary" id="finishDownload">Download completed ratings</button><p id="downloadStatus"></p></section><div class="controls bottom"><button id="prev">← Previous</button><button id="next">Next →</button><button class="primary" id="saveNext">Save &amp; next →</button><button id="backupNow" disabled>Download backup</button><p id="inlineStatus" role="status" aria-live="polite"></p></div></main><footer>Expert results are pending. Ratings assess the final question and stated focus; do not rate whether it is deliberately difficult. A rating of 5 means the aspect is well supported, not that the question is hard. Please complete your ratings before exploring other study materials.</footer><script src="expert-review.js?v=oq-blind28-3374dd5b8c75-usability-2"></script></html>
+.save-notice{background:#fff5d9;border:2px solid #b57600;border-radius:10px;padding:16px;margin:18px 0}.save-notice p{margin:7px 0}.primary{background:#2457a3;color:white;border-color:#2457a3;font-weight:bold}.completion{background:#eaf6ee;border:2px solid #278348;border-radius:10px;padding:18px;margin:18px 0}.save-warning{color:#8b3300;font-weight:bold}.bottom{z-index:10;background:#f3f5f9;box-shadow:0 -2px 8px #0001}select{max-width:100%}@media(max-width:650px){.controls label{max-width:100%}.bottom button{padding:7px}.save-notice{padding:12px}} #inlineStatus{flex-basis:100%;margin:0;font-size:14px;line-height:1.4}#inlineStatus:empty{display:none}.option-heading{font-size:16px;margin:16px 0 4px}.bottom{gap:8px}.primary:disabled{background:#e0e6ef;color:#5f6b7c;border-color:#c5cedb;opacity:1}#positionLabel{font-weight:bold;color:#2457a3}@media(max-width:650px){.bottom{padding:9px 0}.bottom button{font-size:14px}.controls{gap:8px}.save-notice p{line-height:1.5}} </style><header><nav><a href="index.html">Expert review</a><a href="questions.html">Courses &amp; questions</a></nav><h1>Review question quality</h1><p>Choose your assigned reviewer ID, read each question and its reference answer, then rate three aspects. You are reviewing the questions, not taking a quiz. AI Literacy comes first, followed by Difference and challenge in teams.</p><section class="save-notice" aria-label="Save and send your ratings"><strong>Saved on this device only — download and send your ratings.</strong><p>Nothing is uploaded. Send the completed JSON file to the study coordinator and keep a copy.</p><p id="backupStatus" role="status">Choose your reviewer ID to begin.</p></section><div class="controls"><label>Your assigned ID <select id="reviewer"><option value="">Choose your ID</option><option>E1</option><option>E2</option><option>E3</option><option>E4</option></select></label><button class="primary" id="download" disabled>Download completed ratings</button><button class="primary" id="draft" disabled>Download progress backup</button><label class="small">Resume from a backup <input type="file" id="restore" accept="application/json"></label></div><p class="small">Use the reviewer ID supplied by the study coordinator. Scores save automatically; use Save &amp; next to continue. Open Scale anchors if you need guidance.</p><p id="status" role="status">Loading questions…</p></header><main><div class="controls"><label>Question <select id="jump"></select></label><span id="progress"></span></div><article id="card"><p class="tag" id="positionLabel"></p><p class="tag" id="course"></p><h2 id="title"></h2><p><b>Learning target:</b> <span id="focus"></span></p><p id="question"></p><div id="options"></div><p class="small" id="rules"></p><details id="reference"><summary>Review reference answer</summary><p id="key"></p><p id="explanation"></p></details><div id="ratings"></div><label>Comment (optional)<textarea id="comment"></textarea></label></article><section class="completion" id="completion" hidden><h2>Your ratings are complete — please download and send them</h2><p>They have not been sent to the researcher. Confirm that the downloaded JSON file is saved on your computer, then send that file to the study coordinator. Keep a copy.</p><button class="primary" id="finishDownload">Download completed ratings</button><p id="downloadStatus"></p></section><div class="controls bottom"><button id="prev">← Previous</button><button id="next">Next →</button><button class="primary" id="saveNext">Save &amp; next →</button><button id="backupNow" disabled>Download backup</button><p id="inlineStatus" role="status" aria-live="polite"></p></div></main><footer>Ratings assess the final question and stated focus; do not rate whether it is deliberately difficult. A rating of 5 means the aspect is well supported, not that the question is hard. Please complete your ratings before exploring other study materials.</footer><script>window.OQ_EMBEDDED_DATA={
+  "version": "oq-blind28-3374dd5b8c75",
+  "courses": [
+    {
+      "id": "ai",
+      "name": "Introductory AI literacy",
+      "source_url": null,
+      "source_description": "Authors’ Introductory AI course teaching-video documents; seven teacher-confirmed learning outcomes."
+    },
+    {
+      "id": "team",
+      "name": "Difference and challenge in teams",
+      "source_url": "https://www.open.edu/openlearn/money-business/leadership-management/difference-and-challenge-teams/content-section-0",
+      "source_description": "The Open University, OpenLearn BG012_1; two-hour short course. The 21-page printable course text is used; missing media and interactive content are outside scope."
+    }
+  ],
+  "rubric": {
+    "version": "oq-two-course-three-aspects-20261028",
+    "status": "Literature-informed author adaptation; not a validated scale",
+    "dimensions": [
+      {
+        "id": "alignment",
+        "name": "Target Alignment",
+        "question": "Does the question assess the stated knowledge or judgment?",
+        "anchors": {
+          "1": "The intended target is absent.",
+          "2": "Only a tangential aspect of the target is assessed.",
+          "3": "The target is partly assessed, with material scope drift.",
+          "4": "The target is directly assessed, with a minor scope issue.",
+          "5": "The question precisely assesses the stated target."
+        }
+      },
+      {
+        "id": "answer_validity",
+        "name": "Answer and Scoring Validity",
+        "question": "Are the reference answer and scoring rules defensible under the stated conditions?",
+        "anchors": {
+          "1": "The key is incorrect or scoring is contradictory.",
+          "2": "Major answer or scoring problems remain.",
+          "3": "The key is plausible, but an important interpretation or scoring boundary needs repair.",
+          "4": "The answer and rules are defensible, with minor clarification needed.",
+          "5": "All accepted and rejected responses are defensible; scoring is clear and consistent."
+        }
+      },
+      {
+        "id": "item_quality",
+        "name": "Question Design Quality",
+        "question": "Is the question clearly designed, without obvious clues or implausible alternatives that bypass the target?",
+        "anchors": {
+          "1": "Wording or answer cues defeat the intended question.",
+          "2": "Major clues, implausible alternatives or unclear instructions require redesign.",
+          "3": "The question is usable, but noticeable design issues need revision.",
+          "4": "The question is clear and well designed, with only minor issues.",
+          "5": "Wording, alternatives and response instructions work well; no material shortcut is evident."
+        }
+      }
+    ],
+    "sources": [
+      {
+        "title": "A Brief Introduction to Evidence-Centered Design (Mislevy, Almond & Lukas, 2003)",
+        "url": "https://doi.org/10.1002/j.2333-8504.2003.tb01908.x",
+        "role": "Alignment of intended claims, observable evidence and tasks."
+      },
+      {
+        "title": "A Review of Multiple-Choice Item-Writing Guidelines (Haladyna, Downing & Rodriguez, 2002)",
+        "url": "https://doi.org/10.1207/S15324818AME1503_5",
+        "role": "Content/behavior alignment, defensible answers, clear directions, plausible alternatives and avoidance of clues."
+      },
+      {
+        "title": "Threats to the Validity of Locally Developed Multiple-Choice Tests (Downing, 2002)",
+        "url": "https://doi.org/10.1023/A:1021112514626",
+        "role": "Construct underrepresentation and construct-irrelevant cues; not an item-difficulty scale."
+      }
+    ],
+    "difficulty": "Not evaluated. Resistance to unintended clues is not a difficulty estimate.",
+    "adaptation": "Single-choice item-writing principles are adapted to multiple-select, matching, ordering, tied ranking and judgment matrices. We evaluate final questions, not their original open-ended tasks or generation process."
+  },
+  "items": [
+    {
+      "id": "Q001",
+      "course": "team",
+      "focus": "Distinguish the devil advocate role of testing a proposal assumptions from an idea advocate role of presenting the case for an assigned contender, and recognise power imbalance as a limitation of the latter.",
+      "outcome": "Distinguish the devil advocate role of testing a proposal assumptions from an idea advocate role of presenting the case for an assigned contender, and recognise power imbalance as a limitation of the latter.",
+      "format": "Single choice",
+      "item": {
+        "question": "A committee assigns Maya to challenge a proposal’s assumptions and identify weaknesses. It assigns Leo to present the strongest case for an alternative proposal. Which statement correctly identifies their roles and a limitation of Leo’s role?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Maya is a devil’s advocate; Leo is an idea advocate. Unequal status or authority among advocates may give some proposals an unfair advantage."
+          },
+          {
+            "id": "B",
+            "text": "Maya is an idea advocate; Leo is a devil’s advocate. Unequal status or authority among advocates may give some proposals an unfair advantage."
+          },
+          {
+            "id": "C",
+            "text": "Maya is a devil’s advocate; Leo is an idea advocate. Advocacy ensures that all proposals receive equal consideration regardless of the advocates’ authority."
+          },
+          {
+            "id": "D",
+            "text": "Both are devil’s advocates because both roles focus on finding weaknesses rather than supporting a proposal."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "A",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "1ac11b920f559fff"
+    },
+    {
+      "id": "Q002",
+      "course": "team",
+      "focus": "Determine the necessary dependencies between articulating a plan assumptions, constructing a counter-plan using counter-assumptions, examining both, and developing shared tested assumptions for a new plan.",
+      "outcome": "Determine the necessary dependencies between articulating a plan assumptions, constructing a counter-plan using counter-assumptions, examining both, and developing shared tested assumptions for a new plan.",
+      "format": "Ordering",
+      "item": {
+        "question": "A library team is using dialectical inquiry to plan evening opening hours. Put these four work packages in the order required by the method, from first to last. Each package is completed once.",
+        "response_format": "ordering",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Present both plans and their supporting evidence to the review group; probe weaknesses and identify overlooked assumptions."
+          },
+          {
+            "id": "B",
+            "text": "Jointly pool and scrutinise assumptions, reconcile or test competing ones where possible, and use agreed core assumptions to develop a new plan."
+          },
+          {
+            "id": "C",
+            "text": "Develop an evening-opening proposal and give its key underlying assumptions to the counter-proposal group."
+          },
+          {
+            "id": "D",
+            "text": "Develop an alternative plan by finding plausible counter-assumptions and using them to uncover or reinterpret evidence."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": [
+          "C",
+          "D",
+          "A",
+          "B"
+        ],
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "91070b4934495b96"
+    },
+    {
+      "id": "Q003",
+      "course": "team",
+      "focus": "Choose a proportionate managerial response to the described development of conflict, distinguishing monitored self-resolution from abandonment and adapting intervention as circumstances change.",
+      "outcome": "Choose a proportionate managerial response to the described development of conflict, distinguishing monitored self-resolution from abandonment and adapting intervention as circumstances change.",
+      "format": "Single choice",
+      "item": {
+        "question": "Two colleagues disagree about dividing project work. Both initially ask to settle it themselves, so their manager agrees and checks progress privately. A week later, they have stopped discussing the division and each is waiting for the other to restart. Work is beginning to slip, but both remain willing to talk privately. Which response is most proportionate now?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Keep the existing private progress checks, leaving the colleagues to decide when to restart discussions."
+          },
+          {
+            "id": "B",
+            "text": "Arrange a private conversation to help them restart discussions, then check whether their agreement restores progress."
+          },
+          {
+            "id": "C",
+            "text": "Announce a manager-decided division at the next team meeting, then check whether both colleagues follow it."
+          },
+          {
+            "id": "D",
+            "text": "Suspend progress checks to give them space, asking them to report back when they have settled the division."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "4036a725dfb5252d"
+    },
+    {
+      "id": "Q004",
+      "course": "ai",
+      "focus": "Analyse subtasks, input-output handoffs, capability choices, validation and human responsibility in an AI-supported workflow, judging whether they support the overall task goal.",
+      "outcome": "Analyse subtasks, input-output handoffs, capability choices, validation and human responsibility in an AI-supported workflow, judging whether they support the overall task goal.",
+      "format": "Multiple select",
+      "item": {
+        "question": "A university wants accurate answers to orientation questions. Staff select current official sources and remain responsible for release. Retrieval produces relevant passages; classification assigns an office label. The drafting tool receives only the question and office label. A staff reviewer receives only the draft and checks its clarity before release.\n\nWhich TWO changes repair the information handoffs needed for factual accuracy while retaining these subtasks and staff responsibility?",
+        "response_format": "multiple_select",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Pass the retrieved official passages to the drafting tool alongside its existing inputs."
+          },
+          {
+            "id": "B",
+            "text": "Give the reviewer the official passages and require comparison with the draft."
+          },
+          {
+            "id": "C",
+            "text": "Pass the office label to the reviewer as the factual reference for checking the draft."
+          },
+          {
+            "id": "D",
+            "text": "Have staff check the retrieved passages instead of checking the generated draft."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": [
+          "A",
+          "B"
+        ],
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "c359dd50439e0fef"
+    },
+    {
+      "id": "Q005",
+      "course": "ai",
+      "focus": "Analyse required processing and results in learning or work tasks, choose suitable AI capabilities, and judge when a combination of capabilities is needed.",
+      "outcome": "Analyse required processing and results in learning or work tasks, choose suitable AI capabilities, and judge when a combination of capabilities is needed.",
+      "format": "Single choice",
+      "item": {
+        "question": "A project manager has 50 scanned customer-feedback forms. They need a report showing the most common complaints and the percentage of customers mentioning each complaint. Which combination of AI capabilities is most suitable?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Image generation to recreate the forms, followed by text generation to write the report."
+          },
+          {
+            "id": "B",
+            "text": "Optical character recognition (OCR) to extract the text, language analysis to group complaints, and data analysis to calculate percentages."
+          },
+          {
+            "id": "C",
+            "text": "Speech recognition to extract the feedback, followed by sentiment analysis to calculate complaint percentages."
+          },
+          {
+            "id": "D",
+            "text": "Text summarisation to describe a few forms, followed by translation to standardise the report."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "77e30ccfe350b777"
+    },
+    {
+      "id": "Q006",
+      "course": "team",
+      "focus": "Distinguish the devil advocate role of testing a proposal assumptions from an idea advocate role of presenting the case for an assigned contender, and recognise power imbalance as a limitation of the latter.",
+      "outcome": "Distinguish the devil advocate role of testing a proposal assumptions from an idea advocate role of presenting the case for an assigned contender, and recognise power imbalance as a limitation of the latter.",
+      "format": "Multiple select",
+      "item": {
+        "question": "A team has shortlisted three staff-scheduling proposals. First, Maya is asked to examine one proposal’s assumptions and check its analysis for inconsistencies. Later, each proposal is assigned a presenter to make its strongest case. One presenter is a director; the other two are junior employees whose promotion the director controls. All receive equal preparation time.\n\nWhich conclusions are supported by the course? Select all that apply.",
+        "response_format": "multiple_select",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Maya’s initial assignment fits the devil’s advocate role."
+          },
+          {
+            "id": "B",
+            "text": "The presenters’ assignments fit the idea advocate role."
+          },
+          {
+            "id": "C",
+            "text": "The director’s authority creates a limitation for the advocacy arrangement."
+          },
+          {
+            "id": "D",
+            "text": "Equal preparation time adequately addresses the presenters’ power differences."
+          },
+          {
+            "id": "E",
+            "text": "The presenters should primarily identify weaknesses in their assigned proposals."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": [
+          "A",
+          "B",
+          "C"
+        ],
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "e91c2a43bd511e4d"
+    },
+    {
+      "id": "Q007",
+      "course": "ai",
+      "focus": "Evaluate AI-output quality and use risks against task purpose, verifiable evidence and output-evaluation criteria, choosing appropriate checking, revision or safeguards.",
+      "outcome": "Evaluate AI-output quality and use risks against task purpose, verifiable evidence and output-evaluation criteria, choosing appropriate checking, revision or safeguards.",
+      "format": "Single choice",
+      "item": {
+        "question": "A team uses AI to draft a public health information sheet. The draft is clear and well organized, but it includes medical claims without sources. What is the most appropriate action before publishing?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Publish it because clear writing indicates reliable information."
+          },
+          {
+            "id": "B",
+            "text": "Ask the AI whether its claims are accurate and publish if it confirms."
+          },
+          {
+            "id": "C",
+            "text": "Verify the claims against current authoritative health sources, revise inaccuracies, and obtain qualified review."
+          },
+          {
+            "id": "D",
+            "text": "Add a disclaimer that the content was AI-generated without checking the claims."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "C",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "ba815150a3da0725"
+    },
+    {
+      "id": "Q008",
+      "course": "team",
+      "focus": "Determine the necessary dependencies between articulating a plan assumptions, constructing a counter-plan using counter-assumptions, examining both, and developing shared tested assumptions for a new plan.",
+      "outcome": "Determine the necessary dependencies between articulating a plan assumptions, constructing a counter-plan using counter-assumptions, examining both, and developing shared tested assumptions for a new plan.",
+      "format": "Single choice",
+      "item": {
+        "question": "Which sequence best describes how to develop a new plan based on shared, tested assumptions?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Select a new plan, identify supporting assumptions, and dismiss conflicting assumptions."
+          },
+          {
+            "id": "B",
+            "text": "Articulate the original plan’s assumptions, construct a counter-plan using counter-assumptions, examine both sets of assumptions, and use the shared, tested assumptions to develop a new plan."
+          },
+          {
+            "id": "C",
+            "text": "Construct a counter-plan, choose whichever plan has more support, and test only that plan’s assumptions."
+          },
+          {
+            "id": "D",
+            "text": "Combine the original plan and counter-plan, then identify assumptions that justify the combined plan."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "4502f4696ce432f3"
+    },
+    {
+      "id": "Q009",
+      "course": "team",
+      "focus": "Choose a proportionate managerial response to the described development of conflict, distinguishing monitored self-resolution from abandonment and adapting intervention as circumstances change.",
+      "outcome": "Choose a proportionate managerial response to the described development of conflict, distinguishing monitored self-resolution from abandonment and adapting intervention as circumstances change.",
+      "format": "Single choice",
+      "item": {
+        "question": "A manager notices disagreement between two experienced employees about how to divide project tasks. Both remain respectful, the deadline is not at risk, and they agree to work out a solution. The manager asks them to report back the next day and offers support if needed. At the check-in, they report that discussions have stalled, and their disagreement is now delaying another team’s work.\n\nWhat is the most appropriate response for the manager?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Give them more time without further check-ins, because intervening would undermine their independence."
+          },
+          {
+            "id": "B",
+            "text": "Facilitate a focused discussion to clarify the disputed responsibilities, agree on next steps, and set a follow-up date."
+          },
+          {
+            "id": "C",
+            "text": "Immediately begin disciplinary action against both employees for failing to resolve the disagreement."
+          },
+          {
+            "id": "D",
+            "text": "Continue daily check-ins but leave all responsibility for resolving the issue with the employees, regardless of further delays."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "3388d9e30c5946a0"
+    },
+    {
+      "id": "Q010",
+      "course": "ai",
+      "focus": "Analyse required processing and results in learning or work tasks, choose suitable AI capabilities, and judge when a combination of capabilities is needed.",
+      "outcome": "Analyse required processing and results in learning or work tasks, choose suitable AI capabilities, and judge when a combination of capabilities is needed.",
+      "format": "Multiple select",
+      "item": {
+        "question": "A university library has 300 written student comments and three established categories: opening hours, study spaces, and borrowing services. Staff want each comment assigned to a category and a newly written paragraph describing the main concerns in each category. They do not need estimates of future usage or suggestions for services to offer.\n\nWhich AI capabilities are needed in combination to produce these outputs? Select TWO. Treat capabilities as functions, even if one tool provides both.",
+        "response_format": "multiple_select",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Classification"
+          },
+          {
+            "id": "B",
+            "text": "Prediction"
+          },
+          {
+            "id": "C",
+            "text": "Generation"
+          },
+          {
+            "id": "D",
+            "text": "Recommendation"
+          }
+        ],
+        "response_rows": [],
+        "answer_key": [
+          "A",
+          "C"
+        ],
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "543482911b2b12ce"
+    },
+    {
+      "id": "Q011",
+      "course": "team",
+      "focus": "Distinguish a change to meeting topics from a change to how participants examine and discuss those topics; select a process adjustment suited to the stated meeting need.",
+      "outcome": "Distinguish a change to meeting topics from a change to how participants examine and discuss those topics; select a process adjustment suited to the stated meeting need.",
+      "format": "Single choice",
+      "item": {
+        "question": "A team meeting must cover routine progress reports and a disputed scheduling proposal. Reports need only factual clarification; the proposal needs examination from several perspectives. The same two members usually dominate discussion. Which revision best addresses these needs?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Replace individual progress reports with a combined report and split the scheduling proposal into smaller agenda topics, retaining the usual discussion approach."
+          },
+          {
+            "id": "B",
+            "text": "Keep both topics, allow clarification after reports, and agree ground rules for examining the proposal that give each member space to contribute."
+          },
+          {
+            "id": "C",
+            "text": "Keep both topics and agree that every item receives a full dialogue, with each member contributing before the team moves on."
+          },
+          {
+            "id": "D",
+            "text": "Keep both topics, allow clarification after reports, and let the two most vocal members debate the proposal before others ask questions."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "8f63dd110c9d0743"
+    },
+    {
+      "id": "Q012",
+      "course": "team",
+      "focus": "Distinguish reciprocal concessions from a jointly developed solution addressing both parties concerns, without assuming compromise is always wrong or collaboration always feasible.",
+      "outcome": "Distinguish reciprocal concessions from a jointly developed solution addressing both parties concerns, without assuming compromise is always wrong or collaboration always feasible.",
+      "format": "Single choice",
+      "item": {
+        "question": "A customer-support team wants to extend evening service, while employees are concerned about unpredictable schedules. Two proposals emerge:\n\n- Proposal 1: Managers reduce the requested evening coverage from five nights to three, and employees agree to work those three nights despite preferring none.\n- Proposal 2: Managers and employees jointly design a voluntary evening-shift program with fixed schedules and shift premiums. Enough employees volunteer to provide coverage for all five nights.\n\nWhich statement best describes the proposals?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Both are compromises because each changes the original scheduling arrangement."
+          },
+          {
+            "id": "B",
+            "text": "Proposal 1 is a compromise involving reciprocal concessions; Proposal 2 is a collaborative solution addressing both coverage and scheduling concerns."
+          },
+          {
+            "id": "C",
+            "text": "Proposal 1 is collaborative because both sides agree; Proposal 2 is a compromise because premiums cost money."
+          },
+          {
+            "id": "D",
+            "text": "Proposal 2 proves that collaboration is always feasible and that accepting Proposal 1 would be wrong."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "4407a4d6bd988a86"
+    },
+    {
+      "id": "Q013",
+      "course": "ai",
+      "focus": "Analyse subtasks, input-output handoffs, capability choices, validation and human responsibility in an AI-supported workflow, judging whether they support the overall task goal.",
+      "outcome": "Analyse subtasks, input-output handoffs, capability choices, validation and human responsibility in an AI-supported workflow, judging whether they support the overall task goal.",
+      "format": "Single choice",
+      "item": {
+        "question": "A school uses AI to help teachers create personalised revision plans. The workflow is:\n\n1. A teacher selects the learning objectives and uploads students’ quiz results using anonymous student IDs.\n2. A spreadsheet calculates each student’s scores by topic.\n3. An AI tool receives the topic scores and learning objectives, then drafts revision plans using an approved resource list.\n4. The plans are automatically sent to students without review.\n\nThe goal is to provide accurate, relevant revision guidance while keeping teachers responsible for instructional decisions.\n\nWhich change would best align the workflow with this goal?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Let the AI calculate the topic scores as well, removing the spreadsheet step."
+          },
+          {
+            "id": "B",
+            "text": "Require a teacher to check each draft against the quiz results, learning objectives and approved resources before sending it."
+          },
+          {
+            "id": "C",
+            "text": "Give the AI students’ names instead of anonymous IDs so it can personalise the plans more effectively."
+          },
+          {
+            "id": "D",
+            "text": "Ask the AI to confirm that its own plans are accurate, then send them automatically."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "ba05ccf3250975ca"
+    },
+    {
+      "id": "Q014",
+      "course": "ai",
+      "focus": "Explain the relationships among AI, generative AI, chatbots and prompts, and distinguish their roles in practical AI use.",
+      "outcome": "Explain the relationships among AI, generative AI, chatbots and prompts, and distinguish their roles in practical AI use.",
+      "format": "Matching",
+      "item": {
+        "question": "A university office uses a chat application to draft event announcements. Staff type a request, and a server-based system produces a new draft. For each independent change below, identify the component directly changed. All other components remain fixed. Choose one answer per row; choices may be used more than once.",
+        "response_format": "matching",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Chatbot interface"
+          },
+          {
+            "id": "B",
+            "text": "Prompt"
+          },
+          {
+            "id": "C",
+            "text": "Underlying generative AI model"
+          }
+        ],
+        "response_rows": [
+          {
+            "id": "R1",
+            "text": "Staff replace “Write a formal announcement” with “Write a friendly announcement under 100 words.”"
+          },
+          {
+            "id": "R2",
+            "text": "The office replaces the chat window with a redesigned conversation screen that sends the same requests."
+          },
+          {
+            "id": "R3",
+            "text": "The provider replaces the server's text-generation engine while retaining the conversation screen and staff requests."
+          }
+        ],
+        "answer_key": {
+          "R1": "B",
+          "R2": "A",
+          "R3": "C"
+        },
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": true
+        }
+      },
+      "item_version": "7901a0b3a1a02b99"
+    },
+    {
+      "id": "Q015",
+      "course": "team",
+      "focus": "Distinguish improving the means to achieve a fixed goal from using an inventory of existing capabilities and resources to explore alternative goals, within organisational constraints.",
+      "outcome": "Distinguish improving the means to achieve a fixed goal from using an inventory of existing capabilities and resources to explore alternative goals, within organisational constraints.",
+      "format": "Single choice",
+      "item": {
+        "question": "A team has a small budget, spare workshop space, and staff with design and repair skills. Management requires any new activity to meet safety standards and avoid additional borrowing. Which approach uses existing capabilities and resources to explore alternative goals, rather than improving the means to achieve a fixed goal?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Set a target of repairing 200 devices each month, then find the most efficient workflow."
+          },
+          {
+            "id": "B",
+            "text": "Use the team’s skills and available space to trial repair classes and refurbishment services, then choose a viable direction within management’s limits."
+          },
+          {
+            "id": "C",
+            "text": "Commit to launching a new product, then identify the additional skills and equipment needed."
+          },
+          {
+            "id": "D",
+            "text": "Keep the existing repair service and compare scheduling systems to reduce turnaround time."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "326add0801f94c36"
+    },
+    {
+      "id": "Q016",
+      "course": "ai",
+      "focus": "Analyse how an agent adapts plans to tool results and user feedback, and judge whether tool actions satisfy information, authorisation and human-validation conditions.",
+      "outcome": "Analyse how an agent adapts plans to tool results and user feedback, and judge whether tool actions satisfy information, authorisation and human-validation conditions.",
+      "format": "Multiple select",
+      "item": {
+        "question": "A student asks an agent to find official university presentation support and propose a personal practice event, requiring approval before calendar changes. The student checks evidence for a paid workshop, then says, “I now need a free resource I can use alone.” A new search result mentions a self-study checklist, but its page has not been opened. The calendar is connected; the proposed Tuesday 4:00–4:30 pm event remains unanswered.\n\nWhich TWO next actions satisfy the student's updated requirements and workflow conditions?",
+        "response_format": "multiple_select",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Open the checklist page, check access and suitability, and present evidence for student review before revising the guide."
+          },
+          {
+            "id": "B",
+            "text": "Revise the guide from the search result, carrying forward the student's earlier evidence approval."
+          },
+          {
+            "id": "C",
+            "text": "Keep the calendar unchanged and request explicit approval of the proposed event's exact date and time."
+          },
+          {
+            "id": "D",
+            "text": "Create the proposed event provisionally through the connected calendar, then ask the student to verify its details."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": [
+          "A",
+          "C"
+        ],
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "2fecaf119e4f576a"
+    },
+    {
+      "id": "Q017",
+      "course": "ai",
+      "focus": "Distinguish common AI capabilities, including classification, recommendation, recognition, generation, prediction, anomaly detection, retrieval, and decision support; explain the tasks they suit; and select and apply appropriate capabilities in academic or workplace tasks, checking the resulting outputs.",
+      "outcome": "Distinguish common AI capabilities, including classification, recommendation, recognition, generation, prediction, anomaly detection, retrieval, and decision support; explain the tasks they suit; and select and apply appropriate capabilities in academic or workplace tasks, checking the resulting outputs.",
+      "format": "Single choice",
+      "item": {
+        "question": "A university administrator needs an AI tool to find relevant passages in approved university policies and draft a response to a student’s question using those passages. Which combination of AI capabilities and output checks is most appropriate?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Classification and prediction: Categorize the question and predict the likely answer, then check the prediction’s confidence score."
+          },
+          {
+            "id": "B",
+            "text": "Retrieval and generation: Locate relevant policy passages and draft a response, then verify its claims and citations against the current policies."
+          },
+          {
+            "id": "C",
+            "text": "Recommendation and recognition: Suggest popular policies and identify policy titles, then check whether students found the response helpful."
+          },
+          {
+            "id": "D",
+            "text": "Anomaly detection and decision support: Flag unusual questions and suggest an action, then check whether the response resembles previous answers."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "ef18568b25812906"
+    },
+    {
+      "id": "Q018",
+      "course": "ai",
+      "focus": "Use TACOS to organise and revise prompts for a stated purpose and context, aligning task, audience, context, output and source requirements.",
+      "outcome": "Use TACOS to organise and revise prompts for a stated purpose and context, aligning task, audience, context, output and source requirements.",
+      "format": "Multiple select",
+      "item": {
+        "question": "A university library needs recommendations for supervisors addressing students’ difficulty finding books. The recommendations must use only the attached student survey and appear in a two-column table: problem and proposed action.\n\nDraft prompt: “Recommend improvements for a university library where students struggle to find books. Write for student visitors. Use a two-column table: problem and proposed action. Draw on the attached survey and library websites.”\n\nWhich TWO edits align the prompt with the brief while preserving requirements already met?",
+        "response_format": "multiple_select",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Replace “student visitors” with “library supervisors.”"
+          },
+          {
+            "id": "B",
+            "text": "Replace the source instruction with “Use only the attached student survey.”"
+          },
+          {
+            "id": "C",
+            "text": "Replace the table instruction with “Write a short briefing for library supervisors.”"
+          },
+          {
+            "id": "D",
+            "text": "Replace “Recommend improvements” with “Summarise students’ reported difficulties.”"
+          }
+        ],
+        "response_rows": [],
+        "answer_key": [
+          "A",
+          "B"
+        ],
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "f349d7d19ad91d31"
+    },
+    {
+      "id": "Q019",
+      "course": "ai",
+      "focus": "Analyse how an agent adapts plans to tool results and user feedback, and judge whether tool actions satisfy information, authorisation and human-validation conditions.",
+      "outcome": "Analyse how an agent adapts plans to tool results and user feedback, and judge whether tool actions satisfy information, authorisation and human-validation conditions.",
+      "format": "Single choice",
+      "item": {
+        "question": "An agent is asked to book the cheapest direct flight under £400, but must obtain the user’s confirmation before purchasing. Its search tool finds a £350 direct flight, but a price-check tool reports that the fare has risen to £430. The user then says, “A flight with one stop is fine, but keep the £400 limit.”\n\nWhat should the agent do next?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Purchase the £430 direct flight because it was initially within budget."
+          },
+          {
+            "id": "B",
+            "text": "Search for flights with up to one stop under £400, verify the selected fare, and ask the user to confirm before purchasing."
+          },
+          {
+            "id": "C",
+            "text": "Purchase the cheapest one-stop flight under £400 because the user has authorised the revised search criteria."
+          },
+          {
+            "id": "D",
+            "text": "Ask the user to confirm the £350 fare without mentioning the price-check result."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "d2982b164526a0e7"
+    },
+    {
+      "id": "Q020",
+      "course": "team",
+      "focus": "Distinguish a standing structure that prevents destructive conflict from its use to support people in a current conflict; recognise that one arrangement can serve both functions.",
+      "outcome": "Distinguish a standing structure that prevents destructive conflict from its use to support people in a current conflict; recognise that one arrangement can serve both functions.",
+      "format": "Matching",
+      "item": {
+        "question": "A team introduces a weekly review where staff can discuss mistakes without blame. The manager intends this routine to build openness and reduce damaging disputes. Later, two colleagues whose disagreement has stalled a handover use a review to explain their concerns; teammates help them restart dialogue.\n\nClassify each aspect below by its conflict-management function. Choose one category per row. Categories may be used more than once.",
+        "response_format": "matching",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Preventative only"
+          },
+          {
+            "id": "B",
+            "text": "Curative only"
+          },
+          {
+            "id": "C",
+            "text": "Both preventative and curative"
+          }
+        ],
+        "response_rows": [
+          {
+            "id": "R1",
+            "text": "Establishing the routine to build openness and reduce damaging disputes."
+          },
+          {
+            "id": "R2",
+            "text": "Helping the two colleagues restart dialogue about their stalled handover."
+          },
+          {
+            "id": "R3",
+            "text": "The review arrangement, considering both its establishment and its use here."
+          }
+        ],
+        "answer_key": {
+          "R1": "A",
+          "R2": "B",
+          "R3": "C"
+        },
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": true
+        }
+      },
+      "item_version": "f0ddab194bb406ed"
+    },
+    {
+      "id": "Q021",
+      "course": "team",
+      "focus": "Distinguish improving the means to achieve a fixed goal from using an inventory of existing capabilities and resources to explore alternative goals, within organisational constraints.",
+      "outcome": "Distinguish improving the means to achieve a fixed goal from using an inventory of existing capabilities and resources to explore alternative goals, within organisational constraints.",
+      "format": "Single choice",
+      "item": {
+        "question": "A college team reliably delivers staff software workshops. Its manager may propose different staff-support services, but must use existing resources and retain the scheduled workshops until any change is approved. She wants the team's capabilities to inform what it might achieve, rather than simply improve workshop delivery. Which plan best fits?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Review the team's skills and equipment, then use these to redesign workshops so more staff complete the existing programme."
+          },
+          {
+            "id": "B",
+            "text": "Choose an individual coaching service, then identify the skills and equipment needed to seek approval for its launch."
+          },
+          {
+            "id": "C",
+            "text": "Review available skills and equipment, develop possible support services, and assess suitable proposals for approval while maintaining workshops."
+          },
+          {
+            "id": "D",
+            "text": "Review available skills and equipment, then replace some scheduled workshops with trial services to establish which alternatives work."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "C",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "22a7b6f9e0ddc8c5"
+    },
+    {
+      "id": "Q022",
+      "course": "ai",
+      "focus": "Distinguish common AI capabilities, including classification, recommendation, recognition, generation, prediction, anomaly detection, retrieval, and decision support; explain the tasks they suit; and select and apply appropriate capabilities in academic or workplace tasks, checking the resulting outputs.",
+      "outcome": "Distinguish common AI capabilities, including classification, recommendation, recognition, generation, prediction, anomaly detection, retrieval, and decision support; explain the tasks they suit; and select and apply appropriate capabilities in academic or workplace tasks, checking the resulting outputs.",
+      "format": "Matching",
+      "item": {
+        "question": "A university help desk is adding AI support. Match each subtask to the capability that best fits its input and required output. Choose one capability per row; choices may be reused or left unused. Staff will check results against official information before use.",
+        "response_format": "matching",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Classification"
+          },
+          {
+            "id": "B",
+            "text": "Retrieval"
+          },
+          {
+            "id": "C",
+            "text": "Generation"
+          },
+          {
+            "id": "D",
+            "text": "Recommendation"
+          }
+        ],
+        "response_rows": [
+          {
+            "id": "R1",
+            "text": "Given a student's housing question and the current handbook, return the relevant existing passage and its page number."
+          },
+          {
+            "id": "R2",
+            "text": "Given incoming student messages, assign each one an existing topic label: housing, fees, or registration."
+          },
+          {
+            "id": "R3",
+            "text": "Given staff-checked handbook facts, compose a short, welcoming reply that explains them to the student."
+          }
+        ],
+        "answer_key": {
+          "R1": "B",
+          "R2": "A",
+          "R3": "C"
+        },
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": true
+        }
+      },
+      "item_version": "7201bce5dc6c9dcc"
+    },
+    {
+      "id": "Q023",
+      "course": "ai",
+      "focus": "Use TACOS to organise and revise prompts for a stated purpose and context, aligning task, audience, context, output and source requirements.",
+      "outcome": "Use TACOS to organise and revise prompts for a stated purpose and context, aligning task, audience, context, output and source requirements.",
+      "format": "Single choice",
+      "item": {
+        "question": "A teacher wants an AI to create a short explanation of the water cycle for Year 5 students, using only a supplied textbook extract. Which revised prompt best aligns with all five TACOS elements—Task, Audience, Context, Output and Sources?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "“Explain the water cycle in detail, using scientific vocabulary and any reliable sources.”"
+          },
+          {
+            "id": "B",
+            "text": "“Write a water-cycle explanation for Year 5 students using the supplied textbook extract. Include as much information as possible.”"
+          },
+          {
+            "id": "C",
+            "text": "“Using only the supplied textbook extract, explain the water cycle to Year 5 students revising their science lesson. Write 120–150 words in simple language, covering evaporation, condensation and precipitation.”"
+          },
+          {
+            "id": "D",
+            "text": "“Using the supplied textbook extract, produce a 150-word explanation of the water cycle for science teachers planning a lesson.”"
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "C",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "23d31319f50fd723"
+    },
+    {
+      "id": "Q024",
+      "course": "team",
+      "focus": "Distinguish a change to meeting topics from a change to how participants examine and discuss those topics; select a process adjustment suited to the stated meeting need.",
+      "outcome": "Distinguish a change to meeting topics from a change to how participants examine and discuss those topics; select a process adjustment suited to the stated meeting need.",
+      "format": "Single choice",
+      "item": {
+        "question": "A team’s weekly meetings cover the right topics, but members often support the first suggestion without considering alternatives. Which adjustment would best address this problem?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Add a project update to the agenda."
+          },
+          {
+            "id": "B",
+            "text": "Replace the budget review with a customer feedback report."
+          },
+          {
+            "id": "C",
+            "text": "Require the team to compare at least two options before making each decision."
+          },
+          {
+            "id": "D",
+            "text": "Discuss next month’s priorities instead of this month’s results."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "C",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "5715f5ad25964a69"
+    },
+    {
+      "id": "Q025",
+      "course": "ai",
+      "focus": "Explain the relationships among AI, generative AI, chatbots and prompts, and distinguish their roles in practical AI use.",
+      "outcome": "Explain the relationships among AI, generative AI, chatbots and prompts, and distinguish their roles in practical AI use.",
+      "format": "Single choice",
+      "item": {
+        "question": "Which statement correctly describes the relationships among AI, generative AI, chatbots, and prompts?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "AI and generative AI are the same; chatbots store information, and prompts are their responses."
+          },
+          {
+            "id": "B",
+            "text": "Generative AI is a type of AI that creates content; chatbots are conversational applications that may use it, and prompts are inputs that guide its responses."
+          },
+          {
+            "id": "C",
+            "text": "All AI systems are chatbots; generative AI supplies their prompts, and users create their responses."
+          },
+          {
+            "id": "D",
+            "text": "Chatbots always use generative AI; prompts are instructions used only to train them."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "3aff0bffdf067414"
+    },
+    {
+      "id": "Q026",
+      "course": "team",
+      "focus": "Distinguish reciprocal concessions from a jointly developed solution addressing both parties concerns, without assuming compromise is always wrong or collaboration always feasible.",
+      "outcome": "Distinguish reciprocal concessions from a jointly developed solution addressing both parties concerns, without assuming compromise is always wrong or collaboration always feasible.",
+      "format": "Single choice",
+      "item": {
+        "question": "A support team must set tomorrow’s rota in ten minutes. Jo wants continuous phone coverage; Ren wants uninterrupted time for complex cases. With no time to test alternatives, each accepts less of their preferred allocation so the rota can be issued. Next week, they have time to examine the problem together. They challenge their assumptions and jointly develop rotating phone duty with protected casework periods, meeting both concerns.\n\nWhich interpretation is best supported?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Both agreements are collaboration: each results from the two people accepting a shared arrangement."
+          },
+          {
+            "id": "B",
+            "text": "The first is defensible compromise; the second is collaboration through joint examination and development."
+          },
+          {
+            "id": "C",
+            "text": "Both agreements are compromise: rotating duties still means dividing time between competing activities."
+          },
+          {
+            "id": "D",
+            "text": "The first is failed collaboration; they should delay the rota until both concerns can be met."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "B",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "0719877884d4b871"
+    },
+    {
+      "id": "Q027",
+      "course": "team",
+      "focus": "Distinguish a standing structure that prevents destructive conflict from its use to support people in a current conflict; recognise that one arrangement can serve both functions.",
+      "outcome": "Distinguish a standing structure that prevents destructive conflict from its use to support people in a current conflict; recognise that one arrangement can serve both functions.",
+      "format": "Single choice",
+      "item": {
+        "question": "A town has a permanent mediation council that sets rules for resolving disputes peacefully. When a conflict arises between two neighbourhoods, the council helps residents reach an agreement.\n\nWhich statement best describes the council’s role?",
+        "response_format": "single_choice",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "It only prevents future destructive conflict."
+          },
+          {
+            "id": "B",
+            "text": "It only supports people during the current conflict."
+          },
+          {
+            "id": "C",
+            "text": "It both provides a standing structure to prevent destructive conflict and supports people during the current conflict."
+          },
+          {
+            "id": "D",
+            "text": "It serves neither function because residents must resolve conflicts themselves."
+          }
+        ],
+        "response_rows": [],
+        "answer_key": "C",
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "d53cef2630ce90c8"
+    },
+    {
+      "id": "Q028",
+      "course": "ai",
+      "focus": "Evaluate AI-output quality and use risks against task purpose, verifiable evidence and output-evaluation criteria, choosing appropriate checking, revision or safeguards.",
+      "outcome": "Evaluate AI-output quality and use risks against task purpose, verifiable evidence and output-evaluation criteria, choosing appropriate checking, revision or safeguards.",
+      "format": "Matching",
+      "item": {
+        "question": "A university needs a guide showing new students how to submit travel-expense claims. It must cover receipts, submission steps and deadlines. Match each draft review finding to the most appropriate targeted revision. Preserve content already checked as correct. Use each option at most once; one option is unused.",
+        "response_format": "matching",
+        "candidate_options": [
+          {
+            "id": "A",
+            "text": "Improve completeness: add the missing required information."
+          },
+          {
+            "id": "B",
+            "text": "Improve accuracy: replace incorrect claims using current university policy."
+          },
+          {
+            "id": "C",
+            "text": "Improve relevance: redirect the content toward the requested practical task."
+          },
+          {
+            "id": "D",
+            "text": "Improve clarity: explain unfamiliar terms in student-friendly language."
+          }
+        ],
+        "response_rows": [
+          {
+            "id": "R1",
+            "text": "The draft accurately describes the history of university travel funding, but gives no claim instructions."
+          },
+          {
+            "id": "R2",
+            "text": "All required information matches policy, but unexplained administrative terminology makes instructions difficult for new students."
+          },
+          {
+            "id": "R3",
+            "text": "Receipt requirements and submission steps are correct and understandable; the required deadline is absent."
+          }
+        ],
+        "answer_key": {
+          "R1": "C",
+          "R2": "D",
+          "R3": "A"
+        },
+        "scoring": {
+          "partial_credit": false,
+          "reuse_allowed": false
+        }
+      },
+      "item_version": "039050663a42437e"
+    }
+  ]
+}
+;</script><script src="expert-review.js?v=oq-blind28-3374dd5b8c75-usability-2"></script></html>
