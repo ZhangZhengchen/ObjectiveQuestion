@@ -4,6 +4,8 @@
 - [Three outputs per outcome](https://zhangzhengchen.github.io/ObjectiveQuestion/repeated-generation.html): 42 new post-acceptance first outputs, separate from the original study. Includes preliminary qualitative observations, not new expert scores.
 - [Reproduction guide](reproducibility/README.md): bounded runner, exact-input requirements and release boundaries.
 
+Public pages and supplementary downloads use English. The English question and answer fields are unchanged; Chinese review translations are omitted from the public output projection. Complete original responses and the Chinese reading edition are retained locally.
+
 Main case: introductory AI course. Supplement: team-development course. Each course has seven shared targets and one item per target from each of two authoring approaches: 28 questions total.
 
 - index.html: neutral-ID expert review, three dimensions, four reviewer IDs, browser-local save and JSON export.

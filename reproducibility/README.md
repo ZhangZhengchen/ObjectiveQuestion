@@ -5,7 +5,7 @@ The accepted study used one first output per target and authoring strategy. The 
 ## Published material
 
 - `../prompt-protocol.json`: exact original system prompts, baseline instruction, schemas and model settings, with anonymised input templates.
-- `../repeated-generation-data.json`: all 42 verbatim outputs, structured workflow responses, model labels, target labels and protocol. No quality filtering.
+- `../repeated-generation-data.json`: English publication records for all 42 outputs, with model labels, target labels and protocol. English question and answer fields are preserved unchanged. Chinese learning-outcome labels and `translation_zh` are omitted; workflow output text is an explicitly labelled projection, not a complete raw API response. Baseline English text remains verbatim. Complete first responses are retained locally. No quality filtering.
 - `../preliminary-review.json`: Codex's preliminary inspection notes, distinguished from formal expert ratings.
 - `repeated_generation_20261202.py`: standard-library-only Python runner, requiring explicit `--execute`; no calls on import or startup.
 

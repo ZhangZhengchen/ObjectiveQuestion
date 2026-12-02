@@ -2,16 +2,16 @@
   "reviewer": "Codex assistant, qualitative inspection of all 42 first outputs",
   "scope": "Preliminary observations, not independent expert ratings or validated psychometrics.",
   "outcome_notes": {
-    "1": "三次完整流程均为界面、提示词、底层模型的匹配，结构和场景高度相似，且措辞直接提示答案；属于偏基础的辨识，不能据此声称高阶推理。基础提示也反复生成定义辨析题。",
-    "2": "完整流程要求只修复不满足的条件并保留其余要求，较整段选最佳提示更聚焦；但正确改动仍能与题干逐词对应。三次都围绕受众和来源，覆盖面有限。",
-    "3": "完整流程按所需处理和输出区分能力，第二次包含单一能力与能力组合，三个版本间有一些变化；部分选项同时解释能力定义，使排除更直接。基础提示常用明显不适合的能力作干扰项。",
-    "4": "完整流程聚焦证据传递和事实核验，信息基本足以支持答案；三次场景和答案组合接近。第三次A提供证据、B要求核验，二者是相互依赖的修复，不能把两个判断完全视为独立。基础提示的正确项通常更长、更全面。",
-    "5": "第二次完整流程清楚区分连接授权、精确时间批准、变更后的重新确认及证据核查，可优先讨论。第三次用户已明确说改为4点，是否还必须再次批准4:00–4:30存在解释空间，保留为答案唯一性待核案例。基础提示第一次没有选项或评分规则，是开放题。",
-    "6": "完整流程把评价标准具体化为草稿问题的匹配，答案总体有依据；但单一缺陷和明显提示压低判断难度，且只覆盖目标的一部分。基础提示多为选最负责任的行动，其他选项容易排除。",
-    "7": "完整流程的检索、分类、生成三行几乎同构，输入输出足以支持映射，但连续三次覆盖重复。基础提示第二、三次均落在异常检测，情境差异有限；不能将换词当作新的认知覆盖。"
+    "1": "All three workflow outputs match interface, prompt and underlying model. Their scenarios and structures are very similar, and wording directly cues the answers. These are basic distinctions rather than evidence of higher-order reasoning. The baseline also repeats definition-based distinctions.",
+    "2": "The workflow focuses on repairing unmet requirements while preserving satisfied ones. However, edits still map directly to wording in the brief. All three outputs concern audience and sources, limiting coverage.",
+    "3": "The workflow distinguishes capabilities by required processing and output. Round 2 includes both individual and combined capabilities, providing some variation. Some options explain the functions being assessed, making elimination easier. Baseline distractors often use clearly unsuitable capabilities.",
+    "4": "The workflow focuses on evidence handoffs and factual checking, with sufficient information for the intended answers. Scenarios and answer combinations are similar across rounds. In round 3, supplying evidence and requiring its use are dependent repairs rather than fully independent judgments. Baseline keys are generally longer and more comprehensive.",
+    "5": "Workflow round 2 distinguishes connection authorisation, approval of an exact time, renewed confirmation after a change, and evidence checking. Round 3 is potentially ambiguous: the user already requests 4 pm, so whether 4:00–4:30 needs another approval is debatable. Baseline round 1 supplies neither options nor an objective scoring rule.",
+    "6": "The workflow maps specific draft problems to evaluation criteria, with generally defensible keys. Single isolated flaws and explicit cues reduce the judgment required, and each item samples only part of the outcome. Baseline questions generally ask for the responsible action among easily rejected alternatives.",
+    "7": "The workflow repeats nearly identical retrieval, classification and generation mappings. The input-output distinctions support the keys, but coverage is repetitive. Baseline rounds 2 and 3 both focus on anomaly detection. Rewording alone does not establish different cognitive coverage."
   },
   "item_flags": {
-    "AI05-baseline-R1": "格式问题：原始输出是开放题，没有选项、答案键或客观评分规则；保持原样。 Format failure: open-ended response, retained unchanged.",
-    "AI05-workflow-R3": "答案唯一性待核：用户已指定改为4点，是否仍需再次确认4:00–4:30存在解释空间；题目给出的B不能直接视为已验证。 Potential ambiguity about whether the revised time already constitutes approval."
+    "AI05-baseline-R1": "Format failure: the first output is open-ended, with no options, answer key or objective scoring rule. It is retained unchanged.",
+    "AI05-workflow-R3": "Potential answer ambiguity: the user already requests 4 pm. Whether the proposed 4:00–4:30 event requires another approval is debatable; option B is not independently validated."
   }
 }
