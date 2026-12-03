@@ -1,0 +1,23 @@
+{
+  "provenance": "Illustrative English input for trying the released runner. This is not a frozen input from the original expert study.",
+  "payload": {
+    "learner_level": "Introductory university learners across disciplines",
+    "approved_learning_outcome": {
+      "id": "illustrative-tacos",
+      "target_en": "Use TACOS to organise and revise prompts for a stated purpose and context, aligning task, audience, context, output and source requirements.",
+      "relations": [
+        {
+          "concepts": ["Task", "Audience", "Context", "Output", "Sources"],
+          "relation_type": "parallel / part-whole",
+          "meaning": "The five TACOS components have distinct roles within one prompt. Repair an unmet requirement while preserving the components already aligned with the brief."
+        }
+      ]
+    },
+    "course_sources": [
+      {
+        "id": "illustrative-tacos-notes",
+        "text": "TACOS is a prompt-design framework. Task specifies what is to be done. Audience identifies the intended readers or users. Context supplies relevant background and purpose. Output specifies the form of the result. Sources identifies the evidence that may be used. When revising a prompt, check each component against the intended brief and preserve requirements that are already satisfied."
+      }
+    ]
+  }
+}

@@ -41,4 +41,4 @@ The new run returned 42 distinct response IDs, using 117,549 prompt tokens and 2
 
 The original 28 question records, answer keys, dataset version, review form and stored-rating schema are unchanged. No identifiable reviewer files, private item-to-method mapping, raw course documents or credentials are included. The discrepancy case uses arbitrary reviewer labels and paraphrases the limited comments already discussed in the paper; it does not infer missing reasons.
 
-No licence is silently applied to existing code, generated content or third-party teaching material. Confirm ownership and appropriate code/data licences before describing this package as a formally licensed open-source release. The full original workbench remains a separate local release candidate.
+Original software under `../code/` is now available under its MIT License, including a portable authoring/baseline entry point. This licence does not grant rights to generated question content, third-party teaching material or private expert records. The full original workbench remains a separate local release candidate.

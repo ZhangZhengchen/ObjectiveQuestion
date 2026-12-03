@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-03",
+  "release": "Portable AI-course generation and baseline runner",
+  "request_construction": "Derived from the frozen workflow and target-only request bodies; exact prompt/settings/schema are read from prompt-protocol.json.",
+  "conversion": "Original convert function retained without functional edits; unused historical prompt constants excluded.",
+  "validation_source_sha256": "80bfe5d6c4ac153e42381aebbdbb3381a527cc76595a13dbb5c4b0386f0892fd",
+  "api_calls_during_release_preparation": 0,
+  "excluded": [
+    "Private teaching documents",
+    "Identifiable expert exports",
+    "Private masked-item mapping",
+    "Credentials",
+    "Legacy full authoring workbench"
+  ]
+}
