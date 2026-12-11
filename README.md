@@ -13,7 +13,7 @@ Research materials accompanying the accepted STE short paper:
 - **Runnable code:** a portable generation entry point for the workflow and direct outcome-guided baseline, with original structural conversion/validation functions. Code under `code/` is MIT-licensed.
 - **Original examples:** all 28 study items, shared outcomes, answer keys and the evaluation rubric. Original records and dataset version are preserved.
 - **Both prompting strategies:** full workflow instructions, the literal baseline message, model settings, response schemas and evaluation prompts in [prompt-protocol.json](prompt-protocol.json).
-- **Research evidence:** aggregate three-expert results, a rating-disagreement case, interpretation limits and 21 references in the [supplement](https://zhangzhengchen.github.io/ObjectiveQuestion/supplement.html).
+- **Research evidence:** aggregate three-expert results, a rating-disagreement case, interpretation limits and 22 references in the [supplement](https://zhangzhengchen.github.io/ObjectiveQuestion/supplement.html).
 - **Additional examples:** [42 post-acceptance first outputs](https://zhangzhengchen.github.io/ObjectiveQuestion/repeated-generation.html), comprising seven AI outcomes × two strategies × three independent requests. These are unrated and separate from the original study.
 
 Public pages and downloads use English. English item/answer fields are unchanged; Chinese review translations are omitted from the public projection. Complete original responses and the Chinese reading edition remain local.
